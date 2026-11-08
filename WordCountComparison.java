@@ -63,9 +63,10 @@ public class WordCountComparison {
 
         Map<String, Integer> counts = new TreeMap<>();
         countWords(words, counts);
+        long endTime = System.nanoTime();
         printTopFive("TreeMap", counts);
 
-        return System.nanoTime() - startTime;
+        return endTime - startTime;
     }
 
     private static long runHashMap(List<String> words) {
@@ -73,9 +74,10 @@ public class WordCountComparison {
 
         Map<String, Integer> counts = new HashMap<>();
         countWords(words, counts);
+         long endTime = System.nanoTime();
         printTopFive("HashMap", counts);
 
-        return System.nanoTime() - startTime;
+        return endTime - startTime;
     }
 
     private static void countWords(List<String> words, Map<String, Integer> counts) {
